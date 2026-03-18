@@ -1,0 +1,1016 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0c0b10" />
+  <meta name="description" content="Tell Teddy 🧸 what you wish — and watch what happens in 26 hours. Gentle, private, reflective." />
+  <title>Tell2Teddy — Tell Teddy what you wish</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300,500,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#0c0b10;
+      --bg1:#12111a;
+      --ink:#f2efe8;
+      --muted:rgba(242,239,232,.72);
+      --faint:rgba(242,239,232,.12);
+
+      --gold:#d6b36a;
+      --gold2:#f0d4a0;
+      --rose:#b46a72;
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+
+      --max: 1160px;
+
+      --display: "Fraunces", ui-serif, Georgia, serif;
+      --body: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --shadow: 0 22px 80px rgba(0,0,0,.52);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--body);
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 18% 12%, rgba(214,179,106,.18), transparent 60%),
+                  radial-gradient(900px 600px at 76% 22%, rgba(180,106,114,.14), transparent 55%),
+                  radial-gradient(1000px 700px at 50% 92%, rgba(140,160,190,.10), transparent 60%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .wrap{width:min(var(--max), calc(100% - 2*clamp(18px, 4vw, 40px))); margin-inline:auto;}
+
+    .grain{
+      pointer-events:none;
+      position:fixed;
+      inset:-40%;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.07;
+      transform:rotate(2deg);
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(180deg, rgba(12,11,16,.74), rgba(12,11,16,.25));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0; gap:14px;
+    }
+    .brand{
+      display:flex; align-items:baseline; gap:10px; text-decoration:none;
+      letter-spacing:.2px;
+    }
+    .brand strong{font-family:var(--display); font-weight:700; font-size:18px;}
+    .brand span{
+      font-size:12px; color:var(--muted);
+      letter-spacing:.18em; text-transform:uppercase;
+    }
+
+    .navRight{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: 0 12px 40px rgba(0,0,0,.18);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: radial-gradient(circle at 35% 35%, var(--gold2), var(--gold));
+      box-shadow: 0 0 0 6px rgba(214,179,106,.14);
+    }
+
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      border-radius:999px;
+      padding:12px 14px;
+      font-weight:600;
+      font-family:var(--body);
+      letter-spacing:.2px;
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .18s var(--ease), filter .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+      user-select:none;
+      text-decoration:none;
+    }
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btnPrimary{
+      color:#1a1307;
+      background: radial-gradient(120% 140% at 15% 10%, #fff1cf, var(--gold));
+      box-shadow: 0 18px 60px rgba(214,179,106,.22);
+    }
+    .btnPrimary:hover{filter:brightness(1.04)}
+    .btnGhost{
+      color:var(--ink);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .btnGhost:hover{transform:translateY(-1px); border-color: rgba(214,179,106,.30)}
+    .btnSmall{padding:10px 12px; font-size:13px}
+    .btn[disabled]{opacity:.55; cursor:not-allowed; transform:none !important}
+
+    .btnIcon{width:18px; height:18px; display:inline-block}
+
+    main{padding: clamp(22px, 4vw, 48px) 0 56px;}
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: clamp(18px, 3vw, 34px);
+      align-items:start;
+    }
+    @media (max-width: 940px){ .hero{grid-template-columns:1fr; gap:18px;} }
+
+    .heroLeft{
+      padding: clamp(18px, 3vw, 28px);
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(900px 520px at 10% 0%, rgba(214,179,106,.14), transparent 60%),
+        radial-gradient(680px 520px at 96% 18%, rgba(180,106,114,.12), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .heroLeft::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(closest-side at 25% 25%, rgba(255,255,255,.18), transparent 60%),
+        radial-gradient(closest-side at 70% 40%, rgba(214,179,106,.20), transparent 65%),
+        radial-gradient(closest-side at 40% 85%, rgba(180,106,114,.10), transparent 60%);
+      opacity:.65;
+      filter: blur(18px);
+      z-index:-1;
+    }
+
+    .kickerRow{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(0,0,0,.15), rgba(255,255,255,.03));
+      color:rgba(242,239,232,.82);
+      font-size:12px;
+      letter-spacing:.06em;
+    }
+    .tag .spark{
+      width:10px; height:10px; border-radius:999px;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.95), rgba(255,255,255,.08));
+      opacity:.75;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.06);
+    }
+
+    h1{
+      margin: 10px 0 14px;
+      font-family: var(--display);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      font-size: clamp(40px, 5.2vw, 76px);
+    }
+    h1 .gold{color:var(--gold)}
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+
+    .heroRight{
+      display:grid; gap:12px; align-content:start;
+    }
+    .panel{
+      padding: 16px;
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: 0 16px 60px rgba(0,0,0,.35);
+    }
+    .panel h2{
+      margin:0 0 8px;
+      font-size: 13px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color: rgba(242,239,232,.70);
+      font-weight: 700;
+    }
+    .small{font-size:12px; color: rgba(242,239,232,.62); line-height:1.45;}
+
+    .meter{
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(700px 240px at 10% 0%, rgba(214,179,106,.14), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.02));
+    }
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px; color: rgba(242,239,232,.80); font-size:13px;}
+    .bar{
+      height: 10px; border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      margin: 12px 0 8px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .bar > i{
+      display:block; height:100%; width: 0%;
+      background: linear-gradient(90deg, rgba(214,179,106,.95), rgba(240,212,160,.65));
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(214,179,106,.18);
+      transition: width .8s var(--ease);
+    }
+
+    .section{
+      margin-top: 18px;
+      padding: clamp(16px, 2.6vw, 22px);
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(900px 420px at 70% 0%, rgba(180,106,114,.14), transparent 60%),
+        radial-gradient(900px 520px at 0% 60%, rgba(214,179,106,.10), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .sectionTitle{
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+      margin-bottom: 10px;
+    }
+    .sectionTitle h3{
+      margin:0;
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-size: clamp(18px, 1.7vw, 24px);
+    }
+    .sectionTitle p{
+      margin:0;
+      color: rgba(242,239,232,.62);
+      font-size: 13px;
+      line-height:1.4;
+      max-width: 55ch;
+    }
+
+    /* Auth layout (no card grid; a split panel) */
+    .auth{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 860px){ .auth{grid-template-columns:1fr;} }
+
+    .authPane{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      padding: 14px;
+    }
+    .authPane strong{
+      display:block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .authPane .small{margin:0 0 10px;}
+    .formRow{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    label{font-size:12px; color: rgba(242,239,232,.68);}
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(8,7,12,.35);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    textarea{min-height:140px; resize:vertical; line-height:1.6}
+    input:focus, textarea:focus{
+      border-color: rgba(214,179,106,.45);
+      box-shadow: 0 0 0 6px rgba(214,179,106,.12), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .formActions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top: 10px;}
+    .statusLine{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      color: rgba(242,239,232,.72);
+      font-size: 13px;
+      line-height:1.45;
+    }
+    .statusLine[data-tone="good"]{border-color: rgba(214,179,106,.30)}
+    .statusLine[data-tone="bad"]{border-color: rgba(255,110,120,.28); color: rgba(255,220,220,.82)}
+
+    .tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .counter{color: rgba(242,239,232,.62); font-size: 12px;}
+    .danger{color:#ffd2c8}
+
+    /* Reveal block */
+    .revealBox{
+      margin-top: 12px;
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      padding: 14px;
+    }
+    .revealText{
+      white-space:pre-wrap;
+      line-height:1.7;
+      font-size: 15px;
+      color: rgba(242,239,232,.92);
+    }
+
+    footer{
+      padding: 28px 0 40px;
+      color: rgba(242,239,232,.55);
+      font-size: 12px;
+    }
+    footer .foot{
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top: 16px;
+    }
+
+    /* motion */
+    .reveal{
+      opacity:0; transform: translateY(10px);
+      animation: enter .7s var(--ease) forwards;
+    }
+    .reveal.d2{animation-delay:.08s}
+    .reveal.d3{animation-delay:.16s}
+    @keyframes enter{to{opacity:1; transform: translateY(0)}}
+    @media (prefers-reduced-motion: reduce){
+      .reveal{animation:none; opacity:1; transform:none}
+      .btn{transition:none}
+      .bar > i{transition:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Tell2Teddy home">
+        <strong>Tell2Teddy</strong>
+        <span>gentle ritual</span>
+      </a>
+
+      <div class="navRight">
+        <div class="pill" title="Backend connection + auth status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="connPill">Checking backend…</span>
+        </div>
+        <button class="btn btnGhost btnSmall" id="logoutBtn" type="button" disabled>
+          <svg class="btnIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 17l-1 0a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3h1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 7l4 5-4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 12H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Log out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" aria-label="Tell2Teddy introduction">
+        <div class="heroLeft reveal">
+          <div class="kickerRow">
+            <div class="tag"><span class="spark" aria-hidden="true"></span> Feb 26, 2026 • Global new‑day rollout</div>
+            <div class="tag"><span class="spark" aria-hidden="true"></span> Built for self‑discovery</div>
+            <div class="tag"><span class="spark" aria-hidden="true"></span> Gentle • Private • Reflective</div>
+          </div>
+
+          <h1>
+            Tell Teddy what you wish — and watch what happens in <span class="gold">26 hours</span>.
+          </h1>
+
+          <p class="lead">
+            This version is wired for a real backend: create an account, seal one wish, and only your account can reveal it after the wait.
+          </p>
+
+          <div class="tools">
+            <a class="btn btnPrimary" href="#account" id="jumpAccount">
+              <svg class="btnIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+              </svg>
+              Create account / Log in
+            </a>
+            <a class="btn btnGhost" href="#ritual" id="jumpRitual">
+              <svg class="btnIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Go to ritual
+            </a>
+          </div>
+
+          <div class="statusLine" id="globalStatus" style="margin-top:14px;">
+            Tip: set your backend URL in <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;">API_BASE</span> inside the script.
+          </div>
+        </div>
+
+        <aside class="heroRight reveal d2" aria-label="Ritual meter">
+          <div class="panel">
+            <h2>Ritual meter</h2>
+            <div class="meter" role="group" aria-label="Time until reveal">
+              <div class="row">
+                <span id="meterLabel">Not signed in</span>
+                <span id="meterTime" aria-live="polite">—</span>
+              </div>
+              <div class="bar" aria-hidden="true"><i id="meterBar"></i></div>
+              <div class="small" id="meterSub">
+                Sign in, seal a wish, then return later.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Privacy</h2>
+            <div class="small">
+              With the sample Node backend, wishes are encrypted on the server before storage.
+              For stronger privacy, we can add client‑side encryption too (so the server never sees plaintext).
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Account -->
+      <section class="section reveal d2" id="account" aria-label="Account">
+        <div class="sectionTitle">
+          <h3>Account</h3>
+          <p>Create an account to keep your sealed wish tied to you.</p>
+        </div>
+
+        <div class="auth" role="group" aria-label="Authentication forms">
+          <div class="authPane" aria-label="Sign up">
+            <strong>Sign up</strong>
+            <p class="small">Create a new account (email + password).</p>
+            <div class="formRow">
+              <div>
+                <label for="signupEmail">Email</label>
+                <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+              </div>
+              <div class="formActions">
+                <button class="btn btnPrimary" id="signupBtn" type="button">Create account</button>
+                <span class="small">You’ll log in right after.</span>
+              </div>
+              <div class="statusLine" id="signupStatus" aria-live="polite">Waiting…</div>
+            </div>
+          </div>
+
+          <div class="authPane" aria-label="Log in">
+            <strong>Log in</strong>
+            <p class="small">Access your sealed wish from this device.</p>
+            <div class="formRow">
+              <div>
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" />
+              </div>
+              <div class="formActions">
+                <button class="btn btnPrimary" id="loginBtn" type="button">Log in</button>
+                <div class="tools">
+                  <button class="btn btnGhost btnSmall" id="whoamiBtn" type="button">Check session</button>
+                </div>
+              </div>
+              <div class="statusLine" id="loginStatus" aria-live="polite">Waiting…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ritual -->
+      <section class="section reveal d3" id="ritual" aria-label="Ritual">
+        <div class="sectionTitle">
+          <h3>The ritual</h3>
+          <p>Seal one wish. Wait 26 hours. Reveal when ready.</p>
+        </div>
+
+        <div class="formRow" style="margin-top: 8px;">
+          <div>
+            <label for="wish">Your wish</label>
+            <textarea id="wish" maxlength="1200" placeholder="Tell Teddy what you wish…"></textarea>
+          </div>
+
+          <div class="formActions">
+            <div class="tools">
+              <button class="btn btnGhost" id="promptBtn" type="button">Use a prompt</button>
+              <button class="btn btnGhost" id="clearBtn" type="button">Clear</button>
+            </div>
+
+            <div class="tools">
+              <div class="counter" id="counter">0 / 1200</div>
+              <button class="btn btnPrimary" id="sealBtn" type="button" disabled>Seal wish</button>
+            </div>
+          </div>
+
+          <div class="statusLine" id="wishStatus" aria-live="polite">
+            Log in to seal a wish.
+          </div>
+        </div>
+
+        <div class="revealBox" aria-label="Reveal controls">
+          <div class="formActions">
+            <div class="tools">
+              <button class="btn btnGhost" id="revealBtn" type="button" disabled>Reveal wish</button>
+              <button class="btn btnGhost" id="resetBtn" type="button" disabled>Reset ritual</button>
+            </div>
+            <span class="small" id="lockState">Locked until the timer ends.</span>
+          </div>
+
+          <div id="revealArea" style="display:none; margin-top:12px;">
+            <div class="small" style="margin-bottom:8px; color: rgba(242,239,232,.72);">Your sealed wish</div>
+            <div class="revealText" id="revealText"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap foot">
+          <div>© <span id="year"></span> Tell2Teddy. Gentle by design.</div>
+          <div class="small">Backend demo: JWT in localStorage (fine for demo; for production consider httpOnly cookies).</div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * FRONTEND ↔ NODE BACKEND INTEGRATION
+     * ----------------------------------
+     * Matches the sample backend endpoints:
+     *  POST   /api/users/signup
+     *  POST   /api/users/login   -> { token }
+     *  POST   /api/wishes        (auth) { wish }
+     *  GET    /api/wishes        (auth) -> { wish, sealedAt } OR 403 locked
+     *  DELETE /api/wishes        (auth)
+     *
+     * IMPORTANT:
+     * - Set API_BASE to your deployed backend (e.g. https://api.tell2teddy.com/api)
+     * - Ensure CORS is configured on the backend to allow your frontend origin.
+     */
+
+    // ====== CONFIG
+    const API_BASE = "http://localhost:4000/api"; // <-- CHANGE THIS for deployment
+
+    // ====== DOM helpers
+    const $ = (s, r=document) => r.querySelector(s);
+    const yearEl = $("#year");
+    yearEl.textContent = new Date().getFullYear();
+
+    // ====== UI elements
+    const connPill = $("#connPill");
+    const globalStatus = $("#globalStatus");
+
+    const signupEmail = $("#signupEmail");
+    const signupPassword = $("#signupPassword");
+    const signupBtn = $("#signupBtn");
+    const signupStatus = $("#signupStatus");
+
+    const loginEmail = $("#loginEmail");
+    const loginPassword = $("#loginPassword");
+    const loginBtn = $("#loginBtn");
+    const whoamiBtn = $("#whoamiBtn");
+    const loginStatus = $("#loginStatus");
+
+    const logoutBtn = $("#logoutBtn");
+
+    const wishEl = $("#wish");
+    const counterEl = $("#counter");
+    const promptBtn = $("#promptBtn");
+    const clearBtn = $("#clearBtn");
+    const sealBtn = $("#sealBtn");
+    const wishStatus = $("#wishStatus");
+
+    const revealBtn = $("#revealBtn");
+    const resetBtn = $("#resetBtn");
+    const lockState = $("#lockState");
+    const revealArea = $("#revealArea");
+    const revealText = $("#revealText");
+
+    const meterLabel = $("#meterLabel");
+    const meterTime = $("#meterTime");
+    const meterBar = $("#meterBar");
+    const meterSub = $("#meterSub");
+
+    // ====== Token storage
+    const TOKEN_KEY = "t2t.jwt.v1";
+    const saveToken = (t) => localStorage.setItem(TOKEN_KEY, t);
+    const getToken = () => localStorage.getItem(TOKEN_KEY);
+    const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+
+    // ====== Generic status helper
+    function setStatus(el, msg, tone){
+      el.textContent = msg;
+      if(tone) el.setAttribute("data-tone", tone);
+      else el.removeAttribute("data-tone");
+    }
+
+    // ====== API helpers
+    async function apiFetch(path, { method="GET", body, auth=false } = {}){
+      const headers = { "Content-Type": "application/json" };
+      if(auth){
+        const token = getToken();
+        if(!token) throw new Error("Not logged in.");
+        headers.Authorization = `Bearer ${token}`;
+      }
+
+      const res = await fetch(`${API_BASE}${path}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+
+      // try to parse json either way
+      let data = null;
+      try { data = await res.json(); } catch {}
+
+      if(!res.ok){
+        const msg = (data && (data.error || data.message)) ? (data.error || data.message) : `Request failed (${res.status})`;
+        const err = new Error(msg);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    // ====== UX helpers
+    function setCounter(){
+      const max = Number(wishEl.getAttribute("maxlength")) || 1200;
+      const len = wishEl.value.length;
+      counterEl.textContent = `${len} / ${max}`;
+      counterEl.classList.toggle("danger", len > max - 60);
+    }
+
+    function isAuthed(){ return !!getToken(); }
+
+    // ====== Meter
+    // Backend returns sealedAt only when wish is revealed (in our sample).
+    // For a richer meter, add a backend endpoint like GET /api/wishes/meta -> { sealedAt, lockedUntil }.
+    // Meanwhile we do a "best effort" meter:
+    // - If user has sealed wish but it's locked: backend returns 403 with message "Wish locked..."
+    // - We'll set meter to "resting" with unknown exact remaining (unless we parse hours from message).
+    let meterTick = null;
+
+    function parseHoursLeftFromMessage(msg){
+      // sample backend: "Wish locked. Come back in X hours."
+      const m = /come back in\s+(\d+)\s+hours?/i.exec(msg || "");
+      if(!m) return null;
+      return Number(m[1]);
+    }
+
+    async function refreshMeter(){
+      if(!isAuthed()){
+        meterLabel.textContent = "Not signed in";
+        meterTime.textContent = "—";
+        meterBar.style.width = "0%";
+        meterSub.textContent = "Sign in, seal a wish, then return later.";
+        return;
+      }
+
+      // Try to GET wish:
+      // - 200: unlocked, show "Ready"
+      // - 404: no wish
+      // - 403: locked (we can show rough hours left if provided)
+      try{
+        const data = await apiFetch("/wishes", { auth:true });
+        meterLabel.textContent = "Ready to reveal";
+        meterTime.textContent = "Now";
+        meterBar.style.width = "100%";
+        meterSub.textContent = "Your wish is unlocked.";
+        // If we already got wish, enable reveal UI too:
+        revealBtn.disabled = false;
+        resetBtn.disabled = false;
+        lockState.textContent = "Unlocked.";
+      }catch(err){
+        if(err.status === 404){
+          meterLabel.textContent = "No wish sealed";
+          meterTime.textContent = "—";
+          meterBar.style.width = "0%";
+          meterSub.textContent = "Seal a wish to begin the 26‑hour wait.";
+          lockState.textContent = "Nothing sealed yet.";
+        }else if(err.status === 403){
+          meterLabel.textContent = "Wish sealed • resting…";
+          const hoursLeft = parseHoursLeftFromMessage(err.message);
+          meterTime.textContent = hoursLeft != null ? `~${hoursLeft}h left` : "Locked";
+          // Unknown progress; set a tasteful partial fill
+          meterBar.style.width = hoursLeft != null ? `${Math.max(8, Math.min(92, (26 - hoursLeft) / 26 * 100))}%` : "35%";
+          meterSub.textContent = "Locked until the timer ends.";
+          lockState.textContent = "Locked. Not yet.";
+          revealBtn.disabled = false; // allow click to show backend message
+          resetBtn.disabled = false;
+        }else{
+          meterLabel.textContent = "Backend error";
+          meterTime.textContent = "—";
+          meterBar.style.width = "0%";
+          meterSub.textContent = "Check API_BASE and CORS settings.";
+        }
+      }
+    }
+
+    function startMeter(){
+      if(meterTick) clearInterval(meterTick);
+      meterTick = setInterval(refreshMeter, 12000);
+      refreshMeter();
+    }
+
+    // ====== Auth UI state
+    function syncAuthUI(){
+      const authed = isAuthed();
+      sealBtn.disabled = !authed;
+      logoutBtn.disabled = !authed;
+
+      if(!authed){
+        setStatus(loginStatus, "Not logged in.", "");
+        setStatus(wishStatus, "Log in to seal a wish.", "");
+        revealBtn.disabled = true;
+        resetBtn.disabled = true;
+        revealArea.style.display = "none";
+      }else{
+        setStatus(wishStatus, "Logged in. Seal a wish when ready.", "good");
+        revealBtn.disabled = false;
+        resetBtn.disabled = false;
+      }
+      startMeter();
+    }
+
+    // ====== Backend connectivity (simple check)
+    async function checkBackend(){
+      // Backend sample does not have /health; so we do a lightweight preflight attempt.
+      // We'll just set the pill optimistically, then refine on first real call.
+      connPill.textContent = "Backend configured";
+      setStatus(globalStatus, `API_BASE is set to: ${API_BASE}`, "good");
+    }
+
+    // ====== Actions
+    async function signup(){
+      const email = signupEmail.value.trim();
+      const password = signupPassword.value;
+
+      if(!email || !password || password.length < 8){
+        setStatus(signupStatus, "Enter a valid email and a password (8+ characters).", "bad");
+        return;
+      }
+
+      signupBtn.disabled = true;
+      setStatus(signupStatus, "Creating account…", "");
+
+      try{
+        await apiFetch("/users/signup", { method:"POST", body:{ email, password } });
+        setStatus(signupStatus, "Account created. Now log in.", "good");
+        loginEmail.value = email;
+        loginPassword.focus();
+      }catch(err){
+        setStatus(signupStatus, err.message, "bad");
+      }finally{
+        signupBtn.disabled = false;
+      }
+    }
+
+    async function login(){
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+
+      if(!email || !password){
+        setStatus(loginStatus, "Enter email + password.", "bad");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      setStatus(loginStatus, "Signing in…", "");
+
+      try{
+        const data = await apiFetch("/users/login", { method:"POST", body:{ email, password } });
+        if(!data?.token) throw new Error("No token returned from server.");
+        saveToken(data.token);
+        setStatus(loginStatus, "Logged in.", "good");
+        syncAuthUI();
+      }catch(err){
+        setStatus(loginStatus, err.message, "bad");
+      }finally{
+        loginBtn.disabled = false;
+      }
+    }
+
+    function logout(){
+      clearToken();
+      setStatus(loginStatus, "Logged out.", "");
+      setStatus(wishStatus, "Log in to seal a wish.", "");
+      revealArea.style.display = "none";
+      syncAuthUI();
+    }
+
+    async function whoami(){
+      // The sample backend doesn't have /me. We can "probe" auth by calling /wishes.
+      whoamiBtn.disabled = true;
+      setStatus(loginStatus, "Checking session…", "");
+      try{
+        await apiFetch("/wishes", { auth:true }); // will return 200/403/404 - all mean token is valid
+        setStatus(loginStatus, "Session looks valid.", "good");
+      }catch(err){
+        if(err.status === 403 || err.status === 404){
+          setStatus(loginStatus, "Session looks valid (wish is locked or missing).", "good");
+        }else if(err.status === 401 || err.status === 403){
+          setStatus(loginStatus, "Session invalid. Log in again.", "bad");
+          clearToken();
+          syncAuthUI();
+        }else{
+          setStatus(loginStatus, err.message, "bad");
+        }
+      }finally{
+        whoamiBtn.disabled = false;
+      }
+    }
+
+    async function sealWish(){
+      const wish = wishEl.value.trim();
+      if(wish.length < 3){
+        setStatus(wishStatus, "Write a little more before sealing.", "bad");
+        wishEl.focus();
+        return;
+      }
+      if(!isAuthed()){
+        setStatus(wishStatus, "Please log in first.", "bad");
+        return;
+      }
+
+      sealBtn.disabled = true;
+      setStatus(wishStatus, "Sealing… (server will encrypt + store)", "");
+
+      try{
+        await apiFetch("/wishes", { method:"POST", auth:true, body:{ wish } });
+        setStatus(wishStatus, "Wish sealed. Come back after 26 hours.", "good");
+        wishEl.value = "";
+        setCounter();
+        revealArea.style.display = "none";
+        await refreshMeter();
+      }catch(err){
+        setStatus(wishStatus, err.message, "bad");
+      }finally{
+        sealBtn.disabled = false;
+      }
+    }
+
+    async function revealWish(){
+      if(!isAuthed()){
+        setStatus(wishStatus, "Please log in first.", "bad");
+        return;
+      }
+
+      revealBtn.disabled = true;
+      setStatus(wishStatus, "Trying to reveal…", "");
+
+      try{
+        const data = await apiFetch("/wishes", { auth:true });
+        revealText.textContent = data.wish || "";
+        revealArea.style.display = "block";
+        setStatus(wishStatus, "Revealed.", "good");
+        lockState.textContent = "Unlocked.";
+        await refreshMeter();
+      }catch(err){
+        // 403 locked
+        setStatus(wishStatus, err.message, err.status === 403 ? "" : "bad");
+        revealArea.style.display = "none";
+        lockState.textContent = err.status === 403 ? "Locked. Not yet." : "—";
+        await refreshMeter();
+      }finally{
+        revealBtn.disabled = false;
+      }
+    }
+
+    async function resetWish(){
+      if(!isAuthed()){
+        setStatus(wishStatus, "Please log in first.", "bad");
+        return;
+      }
+      if(!confirm("Reset the ritual? This deletes your sealed wish on the server.")) return;
+
+      resetBtn.disabled = true;
+      setStatus(wishStatus, "Resetting…", "");
+
+      try{
+        await apiFetch("/wishes", { method:"DELETE", auth:true });
+        setStatus(wishStatus, "Reset complete. You can seal a new wish.", "good");
+        revealArea.style.display = "none";
+        lockState.textContent = "Nothing sealed yet.";
+        await refreshMeter();
+      }catch(err){
+        setStatus(wishStatus, err.message, "bad");
+      }finally{
+        resetBtn.disabled = false;
+      }
+    }
+
+    // ====== Prompts
+    promptBtn.addEventListener("click", ()=>{
+      const prompts = [
+        "I wish I felt lighter about the thing I keep replaying.",
+        "I wish I was brave enough to send the message I’ve been avoiding.",
+        "I wish I trusted my pace, even if it’s slower than everyone else’s.",
+        "I wish I could be kinder to myself when I’m learning."
+      ];
+      const p = prompts[Math.floor(Math.random()*prompts.length)];
+      if(!wishEl.value.trim()) wishEl.value = p;
+      else wishEl.value += (wishEl.value.endsWith("\n") ? "" : "\n") + p;
+      setCounter();
+      wishEl.focus();
+    });
+
+    clearBtn.addEventListener("click", ()=>{
+      wishEl.value = "";
+      setCounter();
+      wishEl.focus();
+    });
+
+    // ====== Bindings
+    signupBtn.addEventListener("click", signup);
+    loginBtn.addEventListener("click", login);
+    whoamiBtn.addEventListener("click", whoami);
+    logoutBtn.addEventListener("click", logout);
+
+    sealBtn.addEventListener("click", sealWish);
+    revealBtn.addEventListener("click", revealWish);
+    resetBtn.addEventListener("click", resetWish);
+
+    // Enter-to-submit convenience (password fields)
+    signupPassword.addEventListener("keydown", (e)=>{ if(e.key === "Enter") signup(); });
+    loginPassword.addEventListener("keydown", (e)=>{ if(e.key === "Enter") login(); });
+
+    // Wish counter
+    wishEl.addEventListener("input", setCounter);
+    setCounter();
+
+    // ====== Init
+    (async function init(){
+      await checkBackend();
+      syncAuthUI();
+      // Initial "probe" to update pill more accurately:
+      try{
+        if(isAuthed()){
+          await apiFetch("/wishes", { auth:true });
+          connPill.textContent = "Signed in • Backend OK";
+        }else{
+          connPill.textContent = "Backend OK • Not signed in";
+        }
+      }catch(err){
+        if(err.status === 403 || err.status === 404){
+          connPill.textContent = "Signed in • Backend OK";
+        }else{
+          connPill.textContent = "Backend unreachable?";
+          setStatus(globalStatus, `Backend check failed: ${err.message}. Verify API_BASE + CORS.`, "bad");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
+```
